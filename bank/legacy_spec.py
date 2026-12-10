@@ -56,14 +56,14 @@ UNITS = {
     "COMP3": "COMP3 · Problem solving, programming, operating systems, databases and networking",
 }
 OFFSPEC = [
-    r"skeleton program|preliminary material|electronic answer document|EAD",
+    r"skeleton program|preliminary material",
     r"prolog|logic programming|declarative language .*facts|linked list|free ?space list",
     r"simulation|queue simulation|event[- ]driven simulation",
     r"scheduling|round[- ]robin|paging|segmentation|virtual memory|multi-?programming|batch (processing|operating)",
-    r"osi|seven[- ]layer|huffman|gray code|hamming|sign and magnitude",
+    r"\bosi\b|seven[- ]layer|huffman|gray code|hamming|sign and magnitude",
     r"program source code|screen ?capture|stepper role|user-defined subroutine|named constant been used|when a game is saved|repetition structure",
-    r"(?-i:[A-Z][a-z]+[A-Z][a-zA-Z]+)",   # CamelCase identifiers come from the old skeleton programs
-    r"magnetic tape|punched|sound card|wimp",
+    r"(?-i:\b[A-Z][a-z]+[A-Z][a-zA-Z]+\b)",   # CamelCase identifiers come from the old skeleton programs
+    r"magnetic tape|punched|sound card|\bwimp\b",
 ]
 UNIT_TOPICS = {
     "COMP1": ['software-dev', 'writing-programs', 'programming-basics', 'strings-exceptions', 'subroutines', 'recursion', 'paradigms', 'oop', 'arrays-records', 'queues', 'stacks', 'graphs', 'trees', 'hash-tables', 'graph-traversal', 'tree-traversal', 'rpn', 'searching', 'sorting', 'dijkstra', 'abstraction', 'fsm', 'regex', 'bnf', 'complexity', 'limits', 'turing', 'number-systems', 'binary', 'coding-systems', 'images', 'sound', 'logic-gates', 'boolean-algebra'],
