@@ -1,0 +1,364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skeleton programs · AQA A-level Computer Science</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script src="app.js"></script><script src="/StanleyStudyingSection/account.js" defer></script></head>
+<body><header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#7fd1ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="26" height="22" rx="3"/><path d="M10 13l-3 3 3 3M22 13l3 3-3 3M18 11l-4 10"/></svg><span>AQA Computer Science · 7517</span></a>
+<nav class="main"><a href="index.html" class="">Topics</a><a href="past.html" class="">Past papers</a><a href="mocks.html" class="">Mock papers</a><a href="builder.html" class="">Build a paper</a><a href="skeleton.html" class="on">Skeleton program</a><a href="nea.html" class="">NEA project</a><a href="technique.html" class="">Exam technique</a><a href="practice.html" class="">Quick-fire</a><a href="search.html" class="">Search</a><a href="spec.html" class="">Specification</a><button class="tbtn" id="themebtn" title="Light / dark">◐</button></nav></div></header>
+<section class="hero small"><div class="wrap"><h1>Skeleton programs</h1><p>Paper 1 Sections C and D are about a skeleton program AQA releases months before the exam. Practise on this site's own skeleton programs (written in Python for this site), then study the real ones AQA has published.</p></div></section><main><div class="wrap"><div class="card"><h3>How Sections C and D work</h3><ul><li><b>Before the exam</b>: AQA sends schools the skeleton program (Python, C#, Java, VB.NET, Pascal/Delphi) and preliminary material describing it. Get to know every class and subroutine: what it does, which variables it uses, how data moves between subroutines.</li><li><b>Section C</b> (about 13 marks, 20 minutes): questions about the code – identify a local variable, a class that uses inheritance, explain why a loop is needed, what happens with an invalid input, how a subroutine could be improved.</li><li><b>Section D</b> (about 37 marks, 70 minutes): change the program – add validation, a new option, a new class, a file save – and paste the changed code and screen captures of the tests into the Electronic Answer Document.</li><li>Practise by writing your own changes: add a feature, then test it with normal, boundary and erroneous data.</li></ul></div><h2 class="sec">Practice skeleton programs (written for this site)</h2><div class="card" id="TH"><h3>TH · Treasure Hunt</h3><div>A one-player game on a 6 × 6 grid of <b>Cell</b> objects. Three treasures and two traps (<b>TrapCell</b>, a subclass of <b>Cell</b>) are hidden at random. The player has 10 digs: digging a trap costs two extra digs; an empty square reports the distance to the nearest undiscovered treasure (the sum of the row and column differences). Treasure found earlier scores more. Scores are appended to <i>highscores.txt</i> and the menu shows the top five, sorted with a bubble sort. The classes are <b>Cell</b>, <b>TrapCell</b>, <b>Grid</b> and <b>Game</b>; <b>Main</b> runs the menu.</div><p class="small"><a class="btn sm" href="skeleton/TreasureHunt.py" download>Download TreasureHunt.py</a> · 189 lines of Python 3 · <a href="practice.html?topic=skeleton">Quick-fire skeleton questions</a> · questions on it appear in Sections C and D of the Paper 1 mocks</p><details><summary>Show the program</summary><div class="skelcode"><pre class="code lang-python"><code><span class="hc"># Practice skeleton program TH: "Treasure Hunt" - written for this revision site (not AQA material).</span>
+<span class="hc"># Python 3. Run it, play a few games, then answer the Section C and D questions on it.</span>
+<span class="hk">import</span> random
+
+GRID_SIZE = <span class="hn">6</span>
+MAX_DIGS = <span class="hn">10</span>
+HIGH_SCORE_FILE = <span class="hs">"highscores.txt"</span>
+
+
+<span class="hk">class</span> Cell:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>):
+        <span class="hf">self</span>._HasTreasure = <span class="hk">False</span>
+        <span class="hf">self</span>._Dug = <span class="hk">False</span>
+
+    <span class="hk">def</span> PlaceTreasure(<span class="hf">self</span>):
+        <span class="hf">self</span>._HasTreasure = <span class="hk">True</span>
+
+    <span class="hk">def</span> HasTreasure(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>._HasTreasure
+
+    <span class="hk">def</span> Dig(<span class="hf">self</span>):
+        <span class="hf">self</span>._Dug = <span class="hk">True</span>
+        <span class="hk">return</span> <span class="hf">self</span>._HasTreasure
+
+    <span class="hk">def</span> IsDug(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>._Dug
+
+    <span class="hk">def</span> GetSymbol(<span class="hf">self</span>, Reveal):
+        <span class="hk">if</span> <span class="hf">self</span>._Dug <span class="hk">and</span> <span class="hf">self</span>._HasTreasure:
+            <span class="hk">return</span> <span class="hs">"$"</span>
+        <span class="hk">elif</span> <span class="hf">self</span>._Dug:
+            <span class="hk">return</span> <span class="hs">"x"</span>
+        <span class="hk">elif</span> Reveal <span class="hk">and</span> <span class="hf">self</span>._HasTreasure:
+            <span class="hk">return</span> <span class="hs">"T"</span>
+        <span class="hk">else</span>:
+            <span class="hk">return</span> <span class="hs">"."</span>
+
+
+<span class="hk">class</span> TrapCell(Cell):
+    <span class="hk">def</span> __init__(<span class="hf">self</span>):
+        super().__init__()
+
+    <span class="hk">def</span> Dig(<span class="hf">self</span>):
+        <span class="hf">self</span>._Dug = <span class="hk">True</span>
+        <span class="hk">return</span> <span class="hk">False</span>
+
+    <span class="hk">def</span> GetSymbol(<span class="hf">self</span>, Reveal):
+        <span class="hk">if</span> <span class="hf">self</span>._Dug <span class="hk">or</span> Reveal:
+            <span class="hk">return</span> <span class="hs">"!"</span>
+        <span class="hk">return</span> <span class="hs">"."</span>
+
+
+<span class="hk">class</span> Grid:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, Size, NumberOfTreasures, NumberOfTraps):
+        <span class="hf">self</span>.__Size = Size
+        <span class="hf">self</span>.__Cells = []
+        <span class="hk">for</span> Row <span class="hk">in</span> <span class="hf">range</span>(Size):
+            NewRow = []
+            <span class="hk">for</span> Column <span class="hk">in</span> <span class="hf">range</span>(Size):
+                NewRow.<span class="hf">append</span>(Cell())
+            <span class="hf">self</span>.__Cells.<span class="hf">append</span>(NewRow)
+        <span class="hf">self</span>.__TreasureLocations = []
+        <span class="hk">while</span> <span class="hf">len</span>(<span class="hf">self</span>.__TreasureLocations) &lt; NumberOfTreasures:
+            Row = random.randint(<span class="hn">0</span>, Size - <span class="hn">1</span>)
+            Column = random.randint(<span class="hn">0</span>, Size - <span class="hn">1</span>)
+            <span class="hk">if</span> <span class="hk">not</span> <span class="hf">self</span>.__Cells[Row][Column].HasTreasure():
+                <span class="hf">self</span>.__Cells[Row][Column].PlaceTreasure()
+                <span class="hf">self</span>.__TreasureLocations.<span class="hf">append</span>((Row, Column))
+        TrapsPlaced = <span class="hn">0</span>
+        <span class="hk">while</span> TrapsPlaced &lt; NumberOfTraps:
+            Row = random.randint(<span class="hn">0</span>, Size - <span class="hn">1</span>)
+            Column = random.randint(<span class="hn">0</span>, Size - <span class="hn">1</span>)
+            <span class="hk">if</span> <span class="hk">not</span> <span class="hf">self</span>.__Cells[Row][Column].HasTreasure() <span class="hk">and</span> <span class="hk">not</span> isinstance(<span class="hf">self</span>.__Cells[Row][Column], TrapCell):
+                <span class="hf">self</span>.__Cells[Row][Column] = TrapCell()
+                TrapsPlaced += <span class="hn">1</span>
+
+    <span class="hk">def</span> GetSize(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__Size
+
+    <span class="hk">def</span> DigAt(<span class="hf">self</span>, Row, Column):
+        <span class="hk">return</span> <span class="hf">self</span>.__Cells[Row][Column].Dig()
+
+    <span class="hk">def</span> IsTrap(<span class="hf">self</span>, Row, Column):
+        <span class="hk">return</span> isinstance(<span class="hf">self</span>.__Cells[Row][Column], TrapCell)
+
+    <span class="hk">def</span> AlreadyDug(<span class="hf">self</span>, Row, Column):
+        <span class="hk">return</span> <span class="hf">self</span>.__Cells[Row][Column].IsDug()
+
+    <span class="hk">def</span> DistanceToNearest(<span class="hf">self</span>, Row, Column):
+        Nearest = -<span class="hn">1</span>
+        <span class="hk">for</span> Location <span class="hk">in</span> <span class="hf">self</span>.__TreasureLocations:
+            <span class="hk">if</span> <span class="hk">not</span> <span class="hf">self</span>.__Cells[Location[<span class="hn">0</span>]][Location[<span class="hn">1</span>]].IsDug():
+                Distance = abs(Location[<span class="hn">0</span>] - Row) + abs(Location[<span class="hn">1</span>] - Column)
+                <span class="hk">if</span> Nearest == -<span class="hn">1</span> <span class="hk">or</span> Distance &lt; Nearest:
+                    Nearest = Distance
+        <span class="hk">return</span> Nearest
+
+    <span class="hk">def</span> Display(<span class="hf">self</span>, Reveal):
+        <span class="hf">print</span>(<span class="hs">"   "</span> + <span class="hs">" "</span>.join(<span class="hf">str</span>(Column) <span class="hk">for</span> Column <span class="hk">in</span> <span class="hf">range</span>(<span class="hf">self</span>.__Size)))
+        <span class="hk">for</span> Row <span class="hk">in</span> <span class="hf">range</span>(<span class="hf">self</span>.__Size):
+            Line = <span class="hf">str</span>(Row) + <span class="hs">"  "</span>
+            <span class="hk">for</span> Column <span class="hk">in</span> <span class="hf">range</span>(<span class="hf">self</span>.__Size):
+                Line += <span class="hf">self</span>.__Cells[Row][Column].GetSymbol(Reveal) + <span class="hs">" "</span>
+            <span class="hf">print</span>(Line)
+
+
+<span class="hk">class</span> Game:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, PlayerName):
+        <span class="hf">self</span>.__PlayerName = PlayerName
+        <span class="hf">self</span>.__Grid = Grid(GRID_SIZE, <span class="hn">3</span>, <span class="hn">2</span>)
+        <span class="hf">self</span>.__DigsLeft = MAX_DIGS
+        <span class="hf">self</span>.__Found = <span class="hn">0</span>
+        <span class="hf">self</span>.__Score = <span class="hn">0</span>
+
+    <span class="hk">def</span> __GetCoordinate(<span class="hf">self</span>, Prompt):
+        Value = -<span class="hn">1</span>
+        <span class="hk">while</span> Value &lt; <span class="hn">0</span> <span class="hk">or</span> Value &gt;= <span class="hf">self</span>.__Grid.GetSize():
+            <span class="hk">try</span>:
+                Value = <span class="hf">int</span>(<span class="hf">input</span>(Prompt))
+            <span class="hk">except</span> ValueError:
+                <span class="hf">print</span>(<span class="hs">"Please enter a whole number."</span>)
+        <span class="hk">return</span> Value
+
+    <span class="hk">def</span> PlayTurn(<span class="hf">self</span>):
+        <span class="hf">self</span>.__Grid.Display(<span class="hk">False</span>)
+        <span class="hf">print</span>(<span class="hs">"Digs left:"</span>, <span class="hf">self</span>.__DigsLeft, <span class="hs">" Treasure found:"</span>, <span class="hf">self</span>.__Found)
+        Row = <span class="hf">self</span>.__GetCoordinate(<span class="hs">"Row: "</span>)
+        Column = <span class="hf">self</span>.__GetCoordinate(<span class="hs">"Column: "</span>)
+        <span class="hk">if</span> <span class="hf">self</span>.__Grid.AlreadyDug(Row, Column):
+            <span class="hf">print</span>(<span class="hs">"You have already dug there."</span>)
+            <span class="hk">return</span>
+        <span class="hf">self</span>.__DigsLeft -= <span class="hn">1</span>
+        <span class="hk">if</span> <span class="hf">self</span>.__Grid.IsTrap(Row, Column):
+            <span class="hf">self</span>.__Grid.DigAt(Row, Column)
+            <span class="hf">print</span>(<span class="hs">"A trap! You lose two extra digs."</span>)
+            <span class="hf">self</span>.__DigsLeft -= <span class="hn">2</span>
+        <span class="hk">elif</span> <span class="hf">self</span>.__Grid.DigAt(Row, Column):
+            <span class="hf">self</span>.__Found += <span class="hn">1</span>
+            <span class="hf">self</span>.__Score += <span class="hn">10</span> * (<span class="hf">self</span>.__DigsLeft + <span class="hn">1</span>)
+            <span class="hf">print</span>(<span class="hs">"Treasure!"</span>)
+        <span class="hk">else</span>:
+            <span class="hf">print</span>(<span class="hs">"Nothing here. The nearest treasure is"</span>, <span class="hf">self</span>.__Grid.DistanceToNearest(Row, Column), <span class="hs">"squares away."</span>)
+
+    <span class="hk">def</span> Play(<span class="hf">self</span>):
+        <span class="hk">while</span> <span class="hf">self</span>.__DigsLeft &gt; <span class="hn">0</span> <span class="hk">and</span> <span class="hf">self</span>.__Found &lt; <span class="hn">3</span>:
+            <span class="hf">self</span>.PlayTurn()
+        <span class="hf">self</span>.__Grid.Display(<span class="hk">True</span>)
+        <span class="hf">print</span>(<span class="hf">self</span>.__PlayerName, <span class="hs">"found"</span>, <span class="hf">self</span>.__Found, <span class="hs">"treasure(s) and scored"</span>, <span class="hf">self</span>.__Score)
+        SaveScore(<span class="hf">self</span>.__PlayerName, <span class="hf">self</span>.__Score)
+
+
+<span class="hk">def</span> SaveScore(Name, Score):
+    <span class="hk">with</span> <span class="hf">open</span>(HIGH_SCORE_FILE, <span class="hs">"a"</span>) <span class="hk">as</span> ScoreFile:
+        ScoreFile.write(Name + <span class="hs">","</span> + <span class="hf">str</span>(Score) + <span class="hs">"\n"</span>)
+
+
+<span class="hk">def</span> ShowHighScores():
+    Scores = []
+    <span class="hk">try</span>:
+        <span class="hk">with</span> <span class="hf">open</span>(HIGH_SCORE_FILE) <span class="hk">as</span> ScoreFile:
+            <span class="hk">for</span> Line <span class="hk">in</span> ScoreFile:
+                Parts = Line.strip().split(<span class="hs">","</span>)
+                Scores.<span class="hf">append</span>((Parts[<span class="hn">0</span>], <span class="hf">int</span>(Parts[<span class="hn">1</span>])))
+    <span class="hk">except</span> FileNotFoundError:
+        <span class="hf">print</span>(<span class="hs">"No scores yet."</span>)
+        <span class="hk">return</span>
+    <span class="hk">for</span> Count <span class="hk">in</span> <span class="hf">range</span>(<span class="hf">len</span>(Scores) - <span class="hn">1</span>):
+        <span class="hk">for</span> Index <span class="hk">in</span> <span class="hf">range</span>(<span class="hf">len</span>(Scores) - <span class="hn">1</span> - Count):
+            <span class="hk">if</span> Scores[Index][<span class="hn">1</span>] &lt; Scores[Index + <span class="hn">1</span>][<span class="hn">1</span>]:
+                Scores[Index], Scores[Index + <span class="hn">1</span>] = Scores[Index + <span class="hn">1</span>], Scores[Index]
+    <span class="hk">for</span> Name, Score <span class="hk">in</span> Scores[:<span class="hn">5</span>]:
+        <span class="hf">print</span>(Name, Score)
+
+
+<span class="hk">def</span> Main():
+    Choice = <span class="hs">""</span>
+    <span class="hk">while</span> Choice != <span class="hs">"3"</span>:
+        <span class="hf">print</span>(<span class="hs">"1. Play  2. High scores  3. Quit"</span>)
+        Choice = <span class="hf">input</span>(<span class="hs">"&gt; "</span>)
+        <span class="hk">if</span> Choice == <span class="hs">"1"</span>:
+            Name = <span class="hf">input</span>(<span class="hs">"Your name: "</span>)
+            NewGame = Game(Name)
+            NewGame.Play()
+        <span class="hk">elif</span> Choice == <span class="hs">"2"</span>:
+            ShowHighScores()
+
+
+<span class="hk">if</span> __name__ == <span class="hs">"__main__"</span>:
+    Main()</code></pre></div></details></div><div class="card" id="PD"><h3>PD · Parcel Depot</h3><div>A simulation of a parcel depot, run for a chosen number of time steps. Each step, up to three <b>Parcel</b>s arrive and join a circular queue (<b>ParcelQueue</b>, capacity 8); parcels that do not fit are turned away. Each <b>Van</b> is then loaded from the front of the queue until it is full (5 parcels or 60 kg). Vans are loaded like a stack: every third time step each van delivers the parcel loaded last. <b>Depot</b> runs the simulation; a seed makes runs repeatable.</div><p class="small"><a class="btn sm" href="skeleton/ParcelDepot.py" download>Download ParcelDepot.py</a> · 168 lines of Python 3 · <a href="practice.html?topic=skeleton">Quick-fire skeleton questions</a> · questions on it appear in Sections C and D of the Paper 1 mocks</p><details><summary>Show the program</summary><div class="skelcode"><pre class="code lang-python"><code><span class="hc"># Practice skeleton program PD: "Parcel Depot" - written for this revision site (not AQA material).</span>
+<span class="hc"># Python 3. A day at a parcel depot is simulated in time steps. Parcels arrive, wait in a queue at the loading</span>
+<span class="hc"># bay, and are loaded onto vans. Each van is loaded like a stack: the last parcel loaded is the first delivered.</span>
+<span class="hk">import</span> random
+
+QUEUE_CAPACITY = <span class="hn">8</span>
+VAN_CAPACITY = <span class="hn">5</span>
+NUMBER_OF_VANS = <span class="hn">2</span>
+
+
+<span class="hk">class</span> Parcel:
+    NextNumber = <span class="hn">1</span>
+
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, Weight, Express):
+        <span class="hf">self</span>.ParcelID = <span class="hs">"P"</span> + <span class="hf">str</span>(Parcel.NextNumber).zfill(<span class="hn">3</span>)
+        Parcel.NextNumber += <span class="hn">1</span>
+        <span class="hf">self</span>.Weight = Weight
+        <span class="hf">self</span>.Express = Express
+
+    <span class="hk">def</span> GetDescription(<span class="hf">self</span>):
+        Description = <span class="hf">self</span>.ParcelID + <span class="hs">" ("</span> + <span class="hf">str</span>(<span class="hf">self</span>.Weight) + <span class="hs">" kg"</span>
+        <span class="hk">if</span> <span class="hf">self</span>.Express:
+            Description += <span class="hs">", express"</span>
+        <span class="hk">return</span> Description + <span class="hs">")"</span>
+
+
+<span class="hk">class</span> ParcelQueue:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, Capacity):
+        <span class="hf">self</span>.__Items = [<span class="hk">None</span>] * Capacity
+        <span class="hf">self</span>.__Front = <span class="hn">0</span>
+        <span class="hf">self</span>.__Rear = -<span class="hn">1</span>
+        <span class="hf">self</span>.__Size = <span class="hn">0</span>
+        <span class="hf">self</span>.__Capacity = Capacity
+
+    <span class="hk">def</span> IsEmpty(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__Size == <span class="hn">0</span>
+
+    <span class="hk">def</span> IsFull(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__Size == <span class="hf">self</span>.__Capacity
+
+    <span class="hk">def</span> Enqueue(<span class="hf">self</span>, Item):
+        <span class="hk">if</span> <span class="hf">self</span>.IsFull():
+            <span class="hk">return</span> <span class="hk">False</span>
+        <span class="hf">self</span>.__Rear = (<span class="hf">self</span>.__Rear + <span class="hn">1</span>) % <span class="hf">self</span>.__Capacity
+        <span class="hf">self</span>.__Items[<span class="hf">self</span>.__Rear] = Item
+        <span class="hf">self</span>.__Size += <span class="hn">1</span>
+        <span class="hk">return</span> <span class="hk">True</span>
+
+    <span class="hk">def</span> Dequeue(<span class="hf">self</span>):
+        <span class="hk">if</span> <span class="hf">self</span>.IsEmpty():
+            <span class="hk">return</span> <span class="hk">None</span>
+        Item = <span class="hf">self</span>.__Items[<span class="hf">self</span>.__Front]
+        <span class="hf">self</span>.__Front = (<span class="hf">self</span>.__Front + <span class="hn">1</span>) % <span class="hf">self</span>.__Capacity
+        <span class="hf">self</span>.__Size -= <span class="hn">1</span>
+        <span class="hk">return</span> Item
+
+    <span class="hk">def</span> GetSize(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__Size
+
+
+<span class="hk">class</span> Van:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, VanName, Capacity):
+        <span class="hf">self</span>.__VanName = VanName
+        <span class="hf">self</span>.__Capacity = Capacity
+        <span class="hf">self</span>.__Load = []
+        <span class="hf">self</span>.__TotalWeight = <span class="hn">0</span>
+        <span class="hf">self</span>.__Delivered = <span class="hn">0</span>
+
+    <span class="hk">def</span> GetName(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__VanName
+
+    <span class="hk">def</span> CanLoad(<span class="hf">self</span>, NewParcel):
+        <span class="hk">return</span> <span class="hf">len</span>(<span class="hf">self</span>.__Load) &lt; <span class="hf">self</span>.__Capacity <span class="hk">and</span> <span class="hf">self</span>.__TotalWeight + NewParcel.Weight &lt;= <span class="hn">60</span>
+
+    <span class="hk">def</span> LoadParcel(<span class="hf">self</span>, NewParcel):
+        <span class="hf">self</span>.__Load.<span class="hf">append</span>(NewParcel)
+        <span class="hf">self</span>.__TotalWeight += NewParcel.Weight
+
+    <span class="hk">def</span> DeliverParcel(<span class="hf">self</span>):
+        <span class="hk">if</span> <span class="hf">len</span>(<span class="hf">self</span>.__Load) == <span class="hn">0</span>:
+            <span class="hk">return</span> <span class="hk">None</span>
+        Delivered = <span class="hf">self</span>.__Load.<span class="hf">pop</span>()
+        <span class="hf">self</span>.__TotalWeight -= Delivered.Weight
+        <span class="hf">self</span>.__Delivered += <span class="hn">1</span>
+        <span class="hk">return</span> Delivered
+
+    <span class="hk">def</span> IsEmpty(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">len</span>(<span class="hf">self</span>.__Load) == <span class="hn">0</span>
+
+    <span class="hk">def</span> GetDelivered(<span class="hf">self</span>):
+        <span class="hk">return</span> <span class="hf">self</span>.__Delivered
+
+    <span class="hk">def</span> Report(<span class="hf">self</span>):
+        <span class="hf">print</span>(<span class="hf">self</span>.__VanName, <span class="hs">"carrying"</span>, <span class="hf">len</span>(<span class="hf">self</span>.__Load), <span class="hs">"parcel(s),"</span>, <span class="hf">self</span>.__TotalWeight, <span class="hs">"kg"</span>)
+
+
+<span class="hk">class</span> Depot:
+    <span class="hk">def</span> __init__(<span class="hf">self</span>, Seed):
+        random.seed(Seed)
+        <span class="hf">self</span>.__Queue = ParcelQueue(QUEUE_CAPACITY)
+        <span class="hf">self</span>.__Vans = []
+        <span class="hk">for</span> Count <span class="hk">in</span> <span class="hf">range</span>(<span class="hn">1</span>, NUMBER_OF_VANS + <span class="hn">1</span>):
+            <span class="hf">self</span>.__Vans.<span class="hf">append</span>(Van(<span class="hs">"Van"</span> + <span class="hf">str</span>(Count), VAN_CAPACITY))
+        <span class="hf">self</span>.__Rejected = <span class="hn">0</span>
+        <span class="hf">self</span>.__Time = <span class="hn">0</span>
+
+    <span class="hk">def</span> __ParcelsArrive(<span class="hf">self</span>):
+        Arrivals = random.randint(<span class="hn">0</span>, <span class="hn">3</span>)
+        <span class="hk">for</span> Count <span class="hk">in</span> <span class="hf">range</span>(Arrivals):
+            NewParcel = Parcel(random.randint(<span class="hn">1</span>, <span class="hn">20</span>), random.randint(<span class="hn">1</span>, <span class="hn">10</span>) == <span class="hn">1</span>)
+            <span class="hk">if</span> <span class="hk">not</span> <span class="hf">self</span>.__Queue.Enqueue(NewParcel):
+                <span class="hf">self</span>.__Rejected += <span class="hn">1</span>
+                <span class="hf">print</span>(<span class="hs">"Queue full:"</span>, NewParcel.GetDescription(), <span class="hs">"turned away"</span>)
+
+    <span class="hk">def</span> __LoadVans(<span class="hf">self</span>):
+        <span class="hk">for</span> CurrentVan <span class="hk">in</span> <span class="hf">self</span>.__Vans:
+            Loading = <span class="hk">True</span>
+            <span class="hk">while</span> Loading <span class="hk">and</span> <span class="hk">not</span> <span class="hf">self</span>.__Queue.IsEmpty():
+                NextParcel = <span class="hf">self</span>.__Queue.Dequeue()
+                <span class="hk">if</span> CurrentVan.CanLoad(NextParcel):
+                    CurrentVan.LoadParcel(NextParcel)
+                <span class="hk">else</span>:
+                    <span class="hf">self</span>.__Queue.Enqueue(NextParcel)
+                    Loading = <span class="hk">False</span>
+
+    <span class="hk">def</span> __Deliver(<span class="hf">self</span>):
+        <span class="hk">for</span> CurrentVan <span class="hk">in</span> <span class="hf">self</span>.__Vans:
+            <span class="hk">if</span> <span class="hf">self</span>.__Time % <span class="hn">3</span> == <span class="hn">0</span> <span class="hk">and</span> <span class="hk">not</span> CurrentVan.IsEmpty():
+                Delivered = CurrentVan.DeliverParcel()
+                <span class="hf">print</span>(CurrentVan.GetName(), <span class="hs">"delivered"</span>, Delivered.GetDescription())
+
+    <span class="hk">def</span> RunStep(<span class="hf">self</span>):
+        <span class="hf">self</span>.__Time += <span class="hn">1</span>
+        <span class="hf">print</span>(<span class="hs">"--- Time"</span>, <span class="hf">self</span>.__Time, <span class="hs">"---"</span>)
+        <span class="hf">self</span>.__ParcelsArrive()
+        <span class="hf">self</span>.__LoadVans()
+        <span class="hf">self</span>.__Deliver()
+        <span class="hf">print</span>(<span class="hs">"Waiting in queue:"</span>, <span class="hf">self</span>.__Queue.GetSize())
+
+    <span class="hk">def</span> Summary(<span class="hf">self</span>):
+        Total = <span class="hn">0</span>
+        <span class="hk">for</span> CurrentVan <span class="hk">in</span> <span class="hf">self</span>.__Vans:
+            CurrentVan.Report()
+            Total += CurrentVan.GetDelivered()
+        <span class="hf">print</span>(<span class="hs">"Delivered:"</span>, Total, <span class="hs">" Turned away:"</span>, <span class="hf">self</span>.__Rejected)
+
+
+<span class="hk">def</span> GetNumberOfSteps():
+    Steps = <span class="hn">0</span>
+    <span class="hk">while</span> Steps &lt; <span class="hn">1</span> <span class="hk">or</span> Steps &gt; <span class="hn">50</span>:
+        Answer = <span class="hf">input</span>(<span class="hs">"How many time steps (1-50)? "</span>)
+        <span class="hk">if</span> Answer.isdigit():
+            Steps = <span class="hf">int</span>(Answer)
+    <span class="hk">return</span> Steps
+
+
+<span class="hk">def</span> Main():
+    Seed = <span class="hf">input</span>(<span class="hs">"Enter a seed (or press Enter): "</span>)
+    <span class="hk">if</span> Seed == <span class="hs">""</span>:
+        Seed = <span class="hk">None</span>
+    MyDepot = Depot(Seed)
+    <span class="hk">for</span> Step <span class="hk">in</span> <span class="hf">range</span>(GetNumberOfSteps()):
+        MyDepot.RunStep()
+    MyDepot.Summary()
+
+
+<span class="hk">if</span> __name__ == <span class="hs">"__main__"</span>:
+    Main()</code></pre></div></details></div><h2 class="sec">Real AQA skeleton programs and preliminary material</h2><table class="list"><tr><th>Series</th><th>Documents</th></tr><tr><td><b>June 2025</b></td><td><a href="official/AQA-7517-1-PM-JUN25.pdf" target="_blank">Preliminary material</a></td></tr><tr><td><b>June 2024</b></td><td><a href="official/AQA-7517-1-PM-JUN24.pdf" target="_blank">Preliminary material</a> · <a href="official/AQA-7517-1-TN-JUN24.pdf" target="_blank">Teacher notes</a></td></tr><tr><td><b>June 2022</b></td><td><a href="official/AQA-7517-1-PM-JUN22.pdf" target="_blank">Preliminary material</a> · <a href="official/AQA-7517-1-SKEL-JUN22.zip" target="_blank">Skeleton programs (zip)</a></td></tr><tr><td><b>November 2021</b></td><td><a href="official/AQA-7517-1-SKEL-NOV21.zip" target="_blank">Skeleton programs (zip)</a></td></tr><tr><td><b>November 2020</b></td><td><a href="official/AQA-7517-1-PM-NOV20.pdf" target="_blank">Preliminary material</a> · <a href="official/AQA-7517-1-SKEL-NOV20.zip" target="_blank">Skeleton programs (zip)</a></td></tr><tr><td><b>Specimen</b></td><td><a href="official/AQA-7517-1-PM-SPEC.pdf" target="_blank">Preliminary material</a> · <a href="official/AQA-7517-1-SKEL-SPEC.zip" target="_blank">Skeleton programs (zip)</a> · <a href="official/AQA-7517-1-TN-SPEC.pdf" target="_blank">Teacher notes</a> · <a href="official/AQA-7517-1-SKELPY-SPEC.pdf" target="_blank">Python skeleton listing</a></td></tr></table><p class="small muted">AQA publishes the preliminary material and the skeleton programs for past series; the skeleton for the coming summer is released to schools. The zips contain the program in every language (the Python version has a D in its name).</p></div></main>
+<footer><div class="wrap">Revision site for AQA A-level Computer Science (7517). Practice questions, notes, mock papers and mark schemes on this site are original,
+written to the AQA specification; they are not AQA material. Real past papers, mark schemes and examiners' reports are © AQA and are linked for
+private revision; the originals are free at <a href="https://www.aqa.org.uk/subjects/computer-science/a-level/computer-science-7517/assessment-resources">aqa.org.uk</a>.
+Difficulty ratings are estimates.</div></footer></body></html>
