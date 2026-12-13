@@ -1,11 +1,11 @@
 """A* deep dives: the processor (fetch–decode–execute) and floating point for AQA Computer Science 7517."""
 from _svg import *
 
-REG = {"PC": (170, 70), "MAR": (170, 160), "MDR": (170, 250), "CIR": (170, 340), "ACC": (390, 340)}
+REG = {"PC": (170, 70), "MAR": (170, 160), "MBR": (170, 250), "CIR": (170, 340), "ACC": (390, 340)}
 VALS = {  # register -> value per step 1..7
     "PC": ["100", "100", "101", "101", "101", "101", "101"],
     "MAR": ["", "100", "100", "100", "100", "200", "200"],
-    "MDR": ["", "", "", "LDA 200", "LDA 200", "LDA 200", "42"],
+    "MBR": ["", "", "", "LDA 200", "LDA 200", "LDA 200", "42"],
     "CIR": ["", "", "", "", "LDA 200", "LDA 200", "LDA 200"],
     "ACC": ["", "", "", "", "", "", "42"],
 }
@@ -45,11 +45,11 @@ FDE = svg(800, 420,
 FDE_CAPS = [
     "<b>Fetch.</b> The address in the <b>PC</b> (100) is copied to the <b>MAR</b>, and sent along the <b>address bus</b> to memory.",
     "The <b>PC is incremented</b> (to 101) so it points to the next instruction.",
-    "The control unit sends a <b>memory read</b> signal on the control bus. The contents of address 100 travel along the <b>data bus</b> into the <b>MDR</b>.",
-    "The instruction is copied from the MDR to the <b>CIR</b>.",
+    "The control unit sends a <b>memory read</b> signal on the control bus. The contents of address 100 travel along the <b>data bus</b> into the <b>MBR</b>.",
+    "The instruction is copied from the MBR to the <b>CIR</b>.",
     "<b>Decode.</b> The control unit decodes the instruction in the CIR: <b>opcode</b> LDA (load), <b>operand</b> 200 (an address).",
     "<b>Execute.</b> The operand 200 is copied to the MAR and sent on the address bus…",
-    "…the data at address 200 (42) comes back via the data bus to the MDR and is copied into the <b>accumulator</b>. Then the cycle repeats with the instruction at 101.",
+    "…the data at address 200 (42) comes back via the data bus to the MBR and is copied into the <b>accumulator</b>. Then the cycle repeats with the instruction at 101.",
 ]
 
 FP = svg(800, 250,
@@ -71,9 +71,9 @@ DEEP = [
          blocks=[
              ("anim", "Executing LDA 200 (load the value at address 200 into the accumulator)", FDE, FDE_CAPS),
              ("table", ["Stage", "Register transfer notation"], [
-                 ["Fetch", "MAR ← [PC]; PC ← [PC] + 1; MDR ← [Memory]<sub>addressed</sub>; CIR ← [MDR]"],
+                 ["Fetch", "MAR ← [PC]; PC ← [PC] + 1; MBR ← [Memory]<sub>addressed</sub>; CIR ← [MBR]"],
                  ["Decode", "Control unit decodes [CIR] into opcode and operand"],
-                 ["Execute (LDA addr)", "MAR ← operand; MDR ← [Memory]<sub>addressed</sub>; ACC ← [MDR]"],
+                 ["Execute (LDA addr)", "MAR ← operand; MBR ← [Memory]<sub>addressed</sub>; ACC ← [MBR]"],
              ]),
              ("tip", "The PC is incremented <b>during fetch</b>, not after execution. A <b>branch</b> instruction changes the PC during execute, which is how jumps work."),
              ("h", "What affects processor performance"),
@@ -88,12 +88,12 @@ DEEP = [
              ("model", "Describe the fetch stage of the fetch–decode–execute cycle.", 4, [
                  "The address in the PC is copied to the MAR.",
                  "The address is sent along the address bus to main memory, with a read signal on the control bus.",
-                 "The instruction at that address is sent along the data bus and copied into the MDR; the PC is incremented.",
-                 "The instruction is copied from the MDR into the CIR.",
+                 "The instruction at that address is sent along the data bus and copied into the MBR; the PC is incremented.",
+                 "The instruction is copied from the MBR into the CIR.",
              ]),
              ("pitfalls", [
                  "Saying the PC “fetches” the instruction. Registers hold values; the transfers are done under control-unit signals.",
-                 "Mixing up MAR (an <b>address</b>) and MDR (<b>data or instruction</b>).",
+                 "Mixing up MAR (an <b>address</b>) and MBR (<b>data or instruction</b>).",
                  "Saying data travels on the address bus.",
              ]),
              ("check", [

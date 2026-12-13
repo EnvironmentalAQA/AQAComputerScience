@@ -117,7 +117,7 @@ NOTES = [
         "**Binary tree**: each node has at most two children. A **binary search tree** keeps left < node < right, giving O(log n) search when balanced, O(n) when degenerate.",
         "**Implementation:** arrays of left pointer, data, right pointer, or node objects with references.",
         "**Inserting:** compare with root, go left or right until a null pointer, insert there.",
-        "**Uses:** search, sorting, syntax trees for compilers, file systems, Huffman coding."],
+        "**Uses:** search, sorting, syntax trees for compilers, file systems."],
       keys=[("Binary search tree", "Binary tree where left subtree < node < right subtree"), ("Leaf", "A node with no children")]),
     D("hash-tables", [
         "**Hash table**: a key is passed to a hash function that gives an index where the value is stored, giving O(1) average lookup.",
@@ -161,8 +161,7 @@ NOTES = [
     D("sorting", [
         "**Bubble sort** compares adjacent pairs and swaps if out of order; repeat passes until no swaps. O(n²); simple but slow. Each pass places the largest remaining item at the end.",
         "**Merge sort** splits the list in half recursively until single items, then merges sorted sublists. O(n log n), stable, but needs extra memory.",
-        "**Insertion sort** builds a sorted section by inserting each new item into place; O(n²) but fast on nearly sorted data.",
-        "**Quick sort** picks a pivot and partitions; average O(n log n), worst O(n²).",
+        "**Only bubble sort and merge sort are on the AQA specification.** Insertion sort and quick sort are not required; compare bubble sort (O(n²)) with merge sort (O(n log n)).",
         "**Show each stage** in a trace; for merge sort, show splitting then merging."],
       keys=[("Stable sort", "A sort that keeps equal items in their original order"), ("Merge sort", "Divide and conquer sort with O(n log n) time")]),
     D("dijkstra", [
@@ -278,7 +277,7 @@ NOTES = [
     D("software", [
         "**System software:** operating systems, utilities (backup, compression, disk defragmentation, antivirus), libraries and translators.",
         "**Application software:** general-purpose, special-purpose and bespoke.",
-        "**Operating system roles:** memory management (paging, segmentation, virtual memory), processor scheduling, I/O and device drivers, file management, security and user interface.",
+        "**Operating system roles:** hiding the complexities of the hardware, and resource management: allocating processors, memory and I/O devices among competing processes, file management, security and user interface.",
         "**Translators:** assemblers (assembly → machine code), compilers (whole high-level program → object code once; fast to run, hides source), interpreters (line by line each time; easier debugging, slower).",
         "**Bytecode** (Java, Python) is compiled to an intermediate form run by a virtual machine, giving portability."],
       keys=[("Compiler", "Translates whole source code into machine code before running"), ("Bytecode", "Intermediate code run by a virtual machine")]),
@@ -306,8 +305,7 @@ NOTES = [
         "**Registers:** PC (address of next instruction), MAR (address being accessed), MBR/MDR (data transferred), CIR (current instruction), ACC (results), status register (flags).",
         "**Fetch–execute cycle:** PC → MAR; memory → MBR; PC incremented; MBR → CIR; decode by control unit; execute.",
         "**Performance factors:** clock speed, number of cores (only helps if tasks parallelise), cache size and levels, word length, bus widths.",
-        "**Interrupts:** at the end of each cycle the CPU checks; if a higher-priority interrupt exists, it saves registers on the stack and runs the ISR, then restores.",
-        "**Pipelining** overlaps fetch, decode and execute of different instructions."],
+        "**Interrupts:** at the end of each cycle the CPU checks; if a higher-priority interrupt exists, it saves registers on the stack and runs the ISR, then restores."],
       keys=[("Program counter", "Register holding the address of the next instruction"), ("ISR", "Interrupt service routine")]),
     D("assembly", [
         "**Instructions** consist of an opcode and operand(s). AQA uses LDR, STR, ADD, SUB, MOV, CMP, B, BEQ, BNE, BGT, BLT, AND, ORR, EOR, MVN, LSL, LSR, HALT.",
