@@ -184,7 +184,7 @@ DEEP = [
              ("tip", "Store the <b>previous node</b> (in brackets above) each time you update a distance. Without it you know the length of the shortest path but cannot reconstruct the route, which is a common follow-up question."),
              ("steps", [
                  ("Data structures", "A priority queue (or a list you search for the minimum) of unvisited nodes, a distance table and a previous-node table."),
-                 ("Complexity", "With a simple list: O(V²). With a binary-heap priority queue: O((V + E) log V)."),
+                 ("What AQA asks", "You must be able to trace the algorithm and complete a table like the one above; you are not expected to recall the steps of the algorithm or its complexity."),
                  ("Limitation", "Dijkstra's algorithm fails with <b>negative edge weights</b>, because a visited node's distance is assumed final."),
                  ("Uses", "Routing (e.g. link-state routing protocols), sat-nav, network latency."),
              ]),
@@ -203,9 +203,9 @@ DEEP = [
          blocks=[
              ("anim", "In-order traversal of a binary search tree", TREE, TREE_CAPS),
              ("table", ["Traversal", "Rule", "Output for this tree", "Use"], [
-                 ["Pre-order", "node, left, right", "F B A D C E G I H", "Copying a tree; producing prefix (Polish) expressions"],
-                 ["In-order", "left, node, right", "A B C D E F G H I", "Outputting a binary search tree in order; infix expressions"],
-                 ["Post-order", "left, right, node", "A C E D B H I G F", "Deleting a tree; producing postfix (RPN) from an expression tree"],
+                 ["Pre-order", "node, left, right", "F B A D C E G I H", "Copying a tree"],
+                 ["In-order", "left, node, right", "A B C D E F G H I", "Outputting the contents of a binary search tree in ascending order"],
+                 ["Post-order", "left, right, node", "A C E D B H I G F", "Emptying a tree; infix to RPN conversion (postfix from an expression tree)"],
              ]),
              ("tip", "Quick exam method: draw a line round the outside of the tree starting left of the root. Mark a dot on the <b>left</b> of each node for pre-order, <b>underneath</b> for in-order, on the <b>right</b> for post-order; output nodes in the order the line passes the dots."),
              ("model", "Write a recursive algorithm for a post-order traversal.", 4, [
