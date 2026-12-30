@@ -11,6 +11,7 @@ the "D" is AQA's suffix for the Python version of the on-screen Paper 1 (e.g. 75
 python tools/fetch_aqa.py                # papers, mark schemes, reports, preliminary material and skeleton programs (specimens, Nov 2020 – June 2025)
 python tools/past.py --crops --pdfdata     # split every paper into questions; crops + print data (always pass both flags)
 python build.py                            # whole site (add --no-pdf for a fast HTML-only build)
+python tools/context.py                   # after build.py: re-cut the questions in data/context.json so each shows its own scenario / insert page
 ```
 
 Preview: the `aqacs-site` launch configuration (port 8820).
