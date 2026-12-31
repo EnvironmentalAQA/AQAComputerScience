@@ -16,7 +16,7 @@ def Mystery(N):
 ```""", parts=[
         P(r"Complete a trace table for the call `Mystery(7)`, showing the values of `Count` and `Total` and the value returned.", 4,
           ["Count takes the values 1, 2, 3, 4, 5, 6, 7, 8 in order", "Total stays 0 until Count = 3, then becomes 3", "Total becomes 9 when Count = 6",
-           "Returned value 9"], d=2, figs=[T(["Count", "Total"], [["", ""], ["", ""], ["", ""], ["", ""]], blank=True)]),
+           "Returned value 9"], d=2, figs=[T(["Count", "Total"], [["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""], ["", ""]], blank=True)]),
         P(r"Describe the purpose of `Mystery`.", 1, ["Returns the sum of the multiples of 3 from 1 to N (inclusive)"], d=2),
         P(r"State the type of iteration used and explain why a definite (count-controlled) loop could have been used instead.", 2,
           ["Indefinite / condition-controlled iteration (while loop)", "The number of repetitions (N) is known before the loop starts, so a for loop over 1..N would work"], d=3),

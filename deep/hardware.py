@@ -115,7 +115,7 @@ DEEP = [
                  ["More exponent bits", "Greater <b>range</b>"],
                  ["Normalisation", "Maximum precision for a given number of bits, and each number has a unique representation"],
              ]),
-             ("tip", "Absolute error = |true value − stored value|; relative error = absolute error ÷ true value. Relative error matters more for small numbers, which is a common 2-mark explanation."),
+             ("tip", "Absolute error = |true value − stored value|; relative error = absolute error ÷ true value. The same absolute error matters more for a small number than for a large one, so relative error is the fairer comparison: a common 2-mark explanation."),
              ("pitfalls", [
                  "Forgetting the mantissa's sign bit has place value −1.",
                  "Moving the point the wrong way for a negative exponent (it moves <b>left</b>).",
