@@ -26,7 +26,7 @@ QUESTIONS = [
          "The Collatz sequence starts at a positive whole number n. If n is even the next term is n ÷ 2; if odd it is 3n + 1. It stops at 1. Write a program "
          "that inputs a starting number and outputs every term and the number of steps taken to reach 1. If the number is not positive, output an error message.",
          ["1 mark: input converted to integer", "1 mark: check for positive number with error message", "1 mark: loop while n is not 1", "1 mark: even test using MOD 2",
-          "1 mark: n halved using integer division", "1 mark: n = 3n + 1 when odd", "1 mark: each term output", "1 mark: step counter initialised", "1 mark: step counter incremented once per term",
+          "1 mark: n halved using integer division", "1 mark: n = 3n + 1 when odd", "1 mark: each term output", "1 mark: step counter initialised", "1 mark: step counter incremented once per step",
           "1 mark: number of steps output after the loop", "1 mark: starting value output / sequence includes the final 1", "1 mark: correct for an input of 1 (0 steps)"],
          "the program being run with the input 6", 2,
          "```python\nN = int(input('Start: '))\nif N < 1:\n    print('Must be positive')\nelse:\n    Steps = 0\n    print(N)\n    while N != 1:\n        if N % 2 == 0:\n"

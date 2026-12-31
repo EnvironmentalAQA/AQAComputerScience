@@ -141,10 +141,10 @@ QUESTIONS = [
              P(r"Write an SQL query to show how many loans each member has had, for members with more than 10 loans.", 4,
                ["SELECT MemberID, COUNT(*) FROM Loan", "GROUP BY MemberID", "HAVING COUNT(*) > 10", "Correct column / join if the name is shown"], d=4)]),
     Q("SQ-02", "sql", title="Defining and changing tables", parts=[
-        P(r"Write an SQL statement to create the table Loan(LoanID, ISBN, MemberID, DateOut, Returned), with LoanID as primary key and ISBN and MemberID as foreign keys.", 5,
-          ["CREATE TABLE Loan (", "LoanID INT (NOT NULL) PRIMARY KEY", "ISBN VARCHAR(13), MemberID INT, DateOut DATE, Returned BOOLEAN", "FOREIGN KEY (ISBN) REFERENCES Book(ISBN)", "FOREIGN KEY (MemberID) REFERENCES Member(MemberID)"], d=3),
+        P(r"Write an SQL statement to create the table Loan(LoanID, ISBN, MemberID, DateOut, DateDue, Returned), with LoanID as primary key and ISBN and MemberID as foreign keys.", 5,
+          ["CREATE TABLE Loan (", "LoanID INT (NOT NULL) PRIMARY KEY", "ISBN VARCHAR(13), MemberID INT, DateOut DATE, DateDue DATE, Returned BOOLEAN", "FOREIGN KEY (ISBN) REFERENCES Book(ISBN)", "FOREIGN KEY (MemberID) REFERENCES Member(MemberID)"], d=3),
         P(r"Write SQL to mark every loan due before 1 March 2025 for member 1045 as returned.", 3, ["UPDATE Loan SET Returned = True", "WHERE MemberID = 1045", "AND DateDue < '2025-03-01'"], d=2),
-        P(r"Write SQL to delete every member from Leeds.", 2, ["DELETE FROM Member", "WHERE Town = 'Leeds'"], d=1),
+        P(r"Write SQL to delete every member from Leeds from the table Member(MemberID, Name, Town).", 2, ["DELETE FROM Member", "WHERE Town = 'Leeds'"], d=1),
     ]),
     # ================================================================== 4.10.5 client-server databases
     Q("CS-01", "client-server-db", title="Concurrent access", parts=[

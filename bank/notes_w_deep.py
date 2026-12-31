@@ -28,8 +28,8 @@ NOTES = [
       keys=[("Definite iteration", "A loop that runs a known number of times"), ("Casting", "Converting a value from one data type to another")]),
     D("skeleton", [
         "**Before the exam** AQA releases a skeleton program with preliminary material. Study it thoroughly: run it, trace every class and subroutine, and draw a class diagram showing inheritance and composition.",
-        "**Section B** asks short questions on the code: identify a variable’s type, a subroutine that uses a parameter by reference, a line that uses selection, why a constant is used.",
-        "**Section C/D** asks you to modify the code: add validation, a new menu option, a new subclass, or a new feature. Practise likely changes in advance.",
+        "**Section C** asks short questions on the code: identify a variable’s type, a subroutine that uses a parameter by reference, a line that uses selection, why a constant is used.",
+        "**Section D** asks you to modify the code: add validation, a new menu option, a new subclass, or a new feature. Practise likely changes in advance.",
         "**Strategy:** write code that compiles; include all evidence (code and screen capture of the test); use the same naming style as the skeleton.",
         "**Common tasks:** input validation loops, saving and loading files, adding a counter or score, overriding a method in a subclass, searching a list."],
       keys=[("Preliminary material", "The skeleton program and notes released before Paper 1")]),

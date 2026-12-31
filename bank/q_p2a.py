@@ -37,7 +37,7 @@ QUESTIONS = [
     Q("BA-03", "binary", title="Fixed-point binary", parts=[
         P(r"An 8-bit fixed-point number has 4 bits before and 4 bits after the binary point (unsigned). Convert 0110.1010 to denary.", 2, ["4 + 2 = 6", "+ 0.5 + 0.125: 6.625"], d=2),
         P(r"Represent 3.1875 in the same format.", 2, ["0011", ".0011 (0011.0011)"], d=2),
-        P(r"Explain why 0.1 cannot be represented exactly in this format, and state the closest value.", 2, ["0.1 is not a sum of powers of 2 (it would need infinitely many bits)", "Closest: 0000.0010 = 0.125 (or 0.0625)"], d=3),
+        P(r"Explain why 0.1 cannot be represented exactly in this format, and state the closest value.", 2, ["0.1 is not a sum of powers of 2 (it would need infinitely many bits)", "Closest: 0000.0010 = 0.125 (0.025 away; 0.0625 is 0.0375 away)"], d=3),
     ]),
     # ================================================================== 4.5.4b floating point
     Q("FP-01", "floating-point", title="Floating point to denary", intro=r"""A floating-point system uses an 8-bit two's complement mantissa followed by a 4-bit two's complement exponent; the binary point is after the first bit of the mantissa.""",
@@ -202,7 +202,7 @@ finish:
         P(r"Write an assembly language program, using the AQA instruction set, that multiplies the value in location 200 by 8 using a shift, and stores the result in 201.", 3,
           ["LDR R0, 200", "LSL R0, R0, #3", "STR R0, 201 (and HALT)"], d=3),
         P(r"Write an assembly language program that counts down from the value in location 50 to 0, storing each value in location 51 in turn.", 4,
-          ["Load the value from 50 into a register", "A label and STR of the register to 51 inside the loop", "SUB 1 from the register", "CMP with 0 and branch back (BGE / BNE) correctly so 0 is stored; HALT"], d=4),
+          ["Load the value from 50 into a register", "A label at the top of the loop and STR of the register to 51 inside the loop", "SUB 1 from the register and branch back to the label (B)", "CMP with #0 and BEQ to the end after the store, so 0 is stored before the loop stops; HALT"], d=4),
         P(r"Explain how a logical AND can be used to test whether bit 2 of a register is set.", 2, ["AND with the mask 00000100 (#4)", "The result is non-zero (CMP then BNE) only if bit 2 is 1"], d=3),
     ]),
     Q("AS-03", "assembly", title="Machine code", parts=[
@@ -219,8 +219,8 @@ finish:
         P(r"Describe how data is stored on an optical disc.", 2, ["A laser burns / reads pits and lands on a spiral track", "Changes in reflection are detected as binary"], d=2),
     ]),
     Q("IO-02", "io-storage", title="Input and output devices", parts=[
-        P(r"Describe how a laser printer works.", 4, ["The drum is given an electrostatic charge", "A laser removes charge where the page should be white (or draws the image)",
-                                                     "Toner sticks to the charged areas and is transferred to the paper", "The fuser heats the paper to fix the toner"], d=2),
+        P(r"Describe how a laser printer works.", 4, ["The drum is given an electrostatic charge", "A laser draws the page on the drum, changing the charge where the image should be",
+                                                     "Charged toner is attracted to the image areas of the drum and is transferred to the paper", "The fuser heats the paper to fix the toner"], d=2),
         P(r"Explain how an RFID tag is read.", 3, ["The reader sends out radio waves", "A passive tag's coil is energised by the waves (induction)", "The tag sends its data back on radio waves to the reader"], d=2),
         P(r"Describe how a barcode reader reads a barcode.", 2, ["Light (laser / LED) shines on the barcode and is reflected (more from white bars)", "A sensor detects the pattern of reflected light, which is converted to digits"], d=2),
     ]),

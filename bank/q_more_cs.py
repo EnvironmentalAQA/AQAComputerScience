@@ -116,7 +116,7 @@ QUESTIONS = [
         ("A number has an 8-bit two’s complement mantissa 0.1010000 and a 4-bit two’s complement exponent 0011. Calculate its denary value.", 2, ["Exponent = 3, so move point 3 places: 0101.0000", "= 5"], 2),
         ("Explain why floating-point numbers are normalised.", 2, ["To maximise precision for the number of mantissa bits", "Gives a unique representation for each value"], 2)]),
     S("X-CD-1", "coding-systems", "Error detection", [
-        ("A system uses even parity. The byte 1011001 is sent with a parity bit. State the parity bit and explain one limitation of parity.", 2,
+        ("A system uses even parity. The 7-bit code 1011001 is sent with a parity bit. State the parity bit and explain one limitation of parity.", 2,
          ["Parity bit 0 (four 1s already)", "Cannot detect an even number of bit errors / cannot correct errors"], 2),
         ("Explain why Unicode was introduced.", 1, ["ASCII only has 128 (or 256) characters; Unicode represents characters from all languages and symbols"], 1)]),
     S("X-IM-1", "images", "Bitmap file size", [
